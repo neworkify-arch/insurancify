@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurancify</title>
+    <style>
+        :root {
+            --bg: #edf1f6;
+            --panel: #ffffff;
+            --panel-soft: #d6b9ef;
+            --panel-accent: #4d92d0;
+            --sidebar: #071d33;
+            --sidebar-soft: #0f2d4e;
+            --text: #0b2038;
+            --muted: #59718a;
+            --line: rgba(11, 32, 56, 0.12);
+            --shadow: 0 24px 50px rgba(20, 40, 74, 0.14);
+            --success: #1fa463;
+            --warning: #e6bb43;
+            --danger: #dc5b5b;
+            --chip-dark: #0b2340;
+            --chip-light: #ecdcff;
+            --input-blue: #0f4f93;
+            --input-green: #5a6800;
+            --input-brown: #702d00;
+            --input-purple: #3c003f;
+            --font-display: "Bahnschrift", "Trebuchet MS", sans-serif;
+            --font-body: "Segoe UI", "Trebuchet MS", sans-serif;
+        }
+
+        body.dark {
+            --bg: #0c1727;
+            --panel: #122238;
+            --panel-soft: #2a2246;
+            --panel-accent: #2e6ea8;
+            --sidebar: #030c17;
+            --sidebar-soft: #10253e;
+            --text: #eff5ff;
+            --muted: #a8bed5;
+            --line: rgba(239, 245, 255, 0.12);
+            --shadow: 0 28px 54px rgba(0, 0, 0, 0.28);
+            --chip-dark: #061222;
+            --chip-light: #2d2147;
+            --input-blue: #154a85;
+            --input-green: #425300;
+            --input-brown: #64320b;
+            --input-purple: #35103d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            background:
+                radial-gradient(circle at top left, rgba(118, 170, 219, 0.18), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(208, 179, 238, 0.2), transparent 35%),
+                var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .app-shell {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, var(--sidebar) 0%, #061425 100%);
+            color: #fff;
+            padding: 32px 30px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .brand img {
+            width: 82px;
+            height: 82px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-radius: 26px;
+            color: rgba(255, 255, 255, 0.92);
+            padding: 14px 16px;
+            background: transparent;
+            transition: 0.2s ease;
+            text-align: left;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(239, 208, 255, 0.1);
+            color: #f2d7ff;
+        }
+
+        .nav-item img {
+            width: 36px;
+            height: 36px;
+            filter: brightness(0) invert(1);
+            opacity: 0.95;
+        }
+
+        .nav-item span {
+            font-size: 1.05rem;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .signature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .signature img {
+            width: 74px;
+        }
+
+        .signature small {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.9rem;
+        }
+
+        .theme-button {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.08);
+            display: grid;
+            place-items: center;
+        }
+
+        .theme-button img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .content {
+            padding: 28px 34px 34px;
+        }
+
+        .topbar {
+            display: grid;
+            grid-template-columns: 1fr minmax(260px, 580px) 72px;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .page-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(2.7rem, 4vw, 5rem);
+            letter-spacing: -0.06em;
+            line-height: 0.95;
+        }
+
+        .search-box,
+        .status-chip {
+            background: var(--chip-dark);
+            color: #fff;
+            border-radius: 36px;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 26px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box img,
+        .status-chip img {
+            width: 34px;
+            height: 34px;
+            filter: brightness(0) invert(1);
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            outline: none;
+            font-size: 1.2rem;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .status-chip {
+            width: 72px;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .page {
+            display: none;
+            animation: fade-slide 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade-slide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-grid,
+        .report-grid,
+        .data-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+
+        .dashboard-grid>*,
+        .report-grid>*,
+        .data-grid>* {
+            min-width: 0;
+        }
+
+        .card {
+            background: var(--panel);
+            border-radius: 36px;
+            box-shadow: var(--shadow);
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card.blue {
+            background: var(--panel-accent);
+            color: #fff;
+        }
+
+        .card.purple {
+            background: var(--panel-soft);
+        }
+
+        .card-title {
+            margin: 0 0 18px;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            letter-spacing: -0.03em;
+        }
+
+        .stats-card {
+            grid-column: span 3;
+            min-height: 224px;
+        }
+
+        .stats-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .shortcut-card {
+            grid-column: span 3;
+            min-height: 224px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .shortcut-item button {
+            background: rgba(11, 32, 56, 0.08);
+            border-radius: 14px;
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+        }
+
+        .shortcut-item img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .clock-card {
+            grid-column: span 3;
+            min-height: 224px;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .clock-time {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 4vw, 5rem);
+            line-height: 0.95;
+            letter-spacing: -0.06em;
+        }
+
+        .ring-card {
+            grid-column: span 3;
+            min-height: 224px;
+            display: grid;
+            place-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .ring-card img {
+            width: 110px;
+            height: 110px;
+        }
+
+        .ring-count {
+            position: absolute;
+            top: 24px;
+            right: 26px;
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+        }
+
+        .recent-card {
+            grid-column: span 6;
+            min-height: 470px;
+        }
+
+        .recent-list,
+        .contracts-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .recent-row,
+        .contract-row {
+            display: grid;
+            grid-template-columns: 180px minmax(180px, 1.05fr) minmax(180px, 0.95fr) 120px 120px 56px;
+            align-items: start;
+            gap: 14px;
+            border-radius: 28px;
+            padding: 18px 22px;
+            background: var(--chip-light);
+            cursor: pointer;
+        }
+
+        .contract-row:nth-child(even),
+        .recent-row:nth-child(even) {
+            background: var(--chip-dark);
+            color: #fff;
+        }
+
+        .dot-lines {
+            display: grid;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .dot-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: currentColor;
+            display: inline-block;
+        }
+
+        .dot.blue {
+            color: #4d92d0;
+        }
+
+        .dot.white {
+            color: #ffffff;
+        }
+
+        .chart-card {
+            grid-column: span 6;
+            min-height: 470px;
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) 180px;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .chart-visual {
+            width: min(390px, 100%);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            margin: 0 auto;
+            background: conic-gradient(#4c92d2 0 100%);
+            position: relative;
+        }
+
+        .chart-visual::after {
+            content: "";
+            position: absolute;
+            inset: 24%;
+            border-radius: 50%;
+            background: var(--panel);
+        }
+
+        .chart-legend {
+            display: grid;
+            gap: 20px;
+            align-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .legend-swatch {
+            width: 28px;
+            height: 46px;
+            border-radius: 18px;
+        }
+
+        .legend-item small {
+            display: block;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .report-summary {
+            grid-column: span 3;
+            min-height: 220px;
+        }
+
+        .money-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            height: 100%;
+        }
+
+        .money-wrap img {
+            width: 120px;
+            max-width: 38%;
+        }
+
+        .summary-number {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 4vw, 5rem);
+            line-height: 0.9;
+            letter-spacing: -0.07em;
+        }
+
+        .growth-card {
+            grid-column: span 3;
+            min-height: 220px;
+        }
+
+        .bars {
+            margin-top: 18px;
+            height: 118px;
+            display: flex;
+            align-items: end;
+            gap: 10px;
+        }
+
+        .bar {
+            flex: 1;
+            border-radius: 18px 18px 0 0;
+            background: #4bf286;
+        }
+
+        .bar.red {
+            background: #ff6767;
+        }
+
+        .report-stats {
+            grid-column: span 6;
+            min-height: 460px;
+        }
+
+        .stats-table {
+            display: grid;
+            gap: 22px;
+            margin-top: 16px;
+        }
+
+        .stats-table-row {
+            display: grid;
+            grid-template-columns: 1fr 180px;
+            gap: 18px;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .stats-table-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .stats-label-total {
+            color: var(--panel-soft);
+        }
+
+        .stats-label-accent {
+            color: var(--panel-accent);
+        }
+
+        body.dark .stats-label-total {
+            color: #f0cfff;
+        }
+
+        body.dark .stats-label-accent {
+            color: #7fc0ff;
+        }
+
+        .calendar-card {
+            grid-column: span 6;
+            min-height: 460px;
+        }
+
+        .calendar-title {
+            text-align: center;
+            color: var(--panel-accent);
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 4vw, 4.8rem);
+            margin: 0 0 20px;
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: 64px 1fr 64px;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: rgba(77, 146, 208, 0.12);
+            color: var(--panel-accent);
+            display: grid;
+            place-items: center;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            justify-self: center;
+        }
+
+        .calendar-nav:hover {
+            background: rgba(77, 146, 208, 0.2);
+        }
+
+        .calendar-weekdays,
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .calendar-weekdays div {
+            color: var(--panel-accent);
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .day {
+            min-height: 72px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            background: var(--panel-accent);
+            color: #fff;
+            position: relative;
+        }
+
+        .day.outside {
+            opacity: 0.5;
+        }
+
+        .day.today {
+            background: transparent;
+            color: var(--panel-accent);
+            border: 2px solid var(--panel-accent);
+        }
+
+        .day small {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            font-size: 0.85rem;
+        }
+
+        .page-panel {
+            background: var(--panel);
+            border-radius: 42px;
+            box-shadow: var(--shadow);
+            padding: 28px;
+        }
+
+        .contracts-panel {
+            background: var(--panel-accent);
+            color: #fff;
+        }
+
+        .contracts-list {
+            max-height: 70vh;
+            overflow: auto;
+            padding-right: 8px;
+        }
+
+        .contracts-list::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .contracts-list::-webkit-scrollbar-thumb {
+            background: rgba(241, 205, 255, 0.8);
+            border-radius: 999px;
+        }
+
+        .contracts-list .contract-row {
+            grid-template-columns: 210px minmax(180px, 1.05fr) minmax(220px, 0.95fr) 140px 120px 56px;
+            color: var(--text);
+        }
+
+        .person-cell {
+            display: grid;
+            gap: 10px;
+        }
+
+        .person-name {
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .detail-button {
+            justify-self: start;
+            min-height: 38px;
+            padding: 0 2px;
+            background: transparent;
+            color: inherit;
+            font-weight: 800;
+        }
+
+        .note-chip {
+            min-height: 42px;
+            border-radius: 16px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 205, 74, 0.72);
+            color: #483600;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .note-chip.empty {
+            background: rgba(11, 32, 56, 0.08);
+            color: var(--muted);
+        }
+
+        .contracts-list .contract-row:nth-child(even) {
+            color: #fff;
+        }
+
+        .edit-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: transparent;
+            color: inherit;
+            font-weight: 700;
+        }
+
+        .edit-button img {
+            width: 26px;
+            height: 26px;
+        }
+
+        .icon-button {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(11, 32, 56, 0.1);
+        }
+
+        .icon-button img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .form-panel {
+            max-width: 100%;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .field.col-6 {
+            grid-column: span 6;
+        }
+
+        .field.col-4 {
+            grid-column: span 4;
+        }
+
+        .field.col-3 {
+            grid-column: span 3;
+        }
+
+        .field.col-2 {
+            grid-column: span 2;
+        }
+
+        .field.col-8 {
+            grid-column: span 8;
+        }
+
+        .field.col-12 {
+            grid-column: span 12;
+        }
+
+        .field label {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .input-shell {
+            background: var(--input-blue);
+            color: #fff;
+            min-height: 82px;
+            border-radius: 30px;
+            padding: 0 26px;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-shell.green {
+            background: var(--input-green);
+        }
+
+        .input-shell.brown {
+            background: var(--input-brown);
+        }
+
+        .input-shell.purple {
+            background: var(--input-purple);
+        }
+
+        .input-shell.dark {
+            background: var(--chip-dark);
+        }
+
+        .input-shell input,
+        .input-shell textarea,
+        .input-shell select {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            outline: none;
+            font-size: 1.15rem;
+            resize: none;
+        }
+
+        .input-shell input::placeholder,
+        .input-shell textarea::placeholder {
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .split-field {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 14px;
+        }
+
+        .split-field.license {
+            grid-template-columns: 110px 1fr;
+        }
+
+        .link-box {
+            text-align: center;
+            padding-top: 8px;
+        }
+
+        .link-box h3 {
+            color: #35b3b6;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            margin: 0 0 12px;
+        }
+
+        .link-box a {
+            color: #2cb1b5;
+            word-break: break-all;
+            font-size: 1.1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            min-height: 52px;
+            border-radius: 18px;
+            padding: 0 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #fff;
+            background: var(--chip-dark);
+        }
+
+        .action-btn.secondary {
+            background: var(--panel-soft);
+            color: var(--text);
+        }
+
+        .action-btn.success {
+            background: var(--success);
+        }
+
+        .action-btn img {
+            width: 22px;
+            height: 22px;
+            filter: brightness(0) invert(1);
+        }
+
+        .mini-card {
+            min-height: 220px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+
+        .mini-card img {
+            width: 112px;
+            height: 112px;
+        }
+
+        .mini-card button {
+            background: transparent;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .mini-card small {
+            color: var(--muted);
+        }
+
+        .data-grid .card:nth-child(1),
+        .data-grid .card:nth-child(2),
+        .data-grid .card:nth-child(3),
+        .data-grid .card:nth-child(4) {
+            grid-column: span 3;
+        }
+
+        .json-preview,
+        .logs-panel {
+            grid-column: span 6;
+            min-height: 380px;
+        }
+
+        .json-preview pre,
+        .logs-list {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .logs-list {
+            display: grid;
+            gap: 10px;
+            align-content: end;
+            min-height: 260px;
+        }
+
+        .log-item {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .log-time {
+            color: var(--muted);
+            min-width: 120px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .empty-state {
+            padding: 26px;
+            border: 2px dashed var(--line);
+            border-radius: 26px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            min-width: 260px;
+            max-width: 380px;
+            background: var(--chip-dark);
+            color: #fff;
+            padding: 16px 18px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: 0.22s ease;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 12, 22, 0.58);
+            padding: 20px;
+            z-index: 20;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-card {
+            width: min(920px, 100%);
+            max-height: 88vh;
+            overflow: auto;
+            background: var(--panel);
+            color: var(--text);
+            border-radius: 32px;
+            box-shadow: var(--shadow);
+            padding: 24px;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .copy-field {
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 16px 18px;
+            background: rgba(77, 146, 208, 0.06);
+            cursor: pointer;
+        }
+
+        .copy-field strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--muted);
+        }
+
+        .copy-field span {
+            word-break: break-word;
+            font-weight: 700;
+        }
+
+        body.dark .copy-field {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        body.dark .copy-field strong {
+            color: #bcd4f0;
+        }
+
+        body.dark .copy-field span {
+            color: #f5f9ff;
+        }
+
+        @media (max-width: 1400px) {
+
+            .stats-card,
+            .shortcut-card,
+            .clock-card,
+            .ring-card,
+            .report-summary,
+            .growth-card {
+                grid-column: span 6;
+            }
+
+            .recent-card,
+            .chart-card,
+            .report-stats,
+            .calendar-card,
+            .json-preview,
+            .logs-panel {
+                grid-column: span 12;
+            }
+
+            .data-grid .card:nth-child(1),
+            .data-grid .card:nth-child(2),
+            .data-grid .card:nth-child(3),
+            .data-grid .card:nth-child(4) {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 1120px) {
+            .app-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+                border-bottom-left-radius: 32px;
+                border-bottom-right-radius: 32px;
+            }
+
+            .topbar {
+                grid-template-columns: 1fr;
+            }
+
+            .status-chip {
+                width: 100%;
+            }
+
+            .content {
+                padding: 24px 16px 30px;
+            }
+
+            .form-grid,
+            .dashboard-grid,
+            .report-grid,
+            .data-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+
+            .field.col-6,
+            .field.col-8,
+            .field.col-4,
+            .field.col-3,
+            .field.col-2,
+            .field.col-12 {
+                grid-column: span 6;
+            }
+
+            .chart-card {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .recent-row,
+            .contract-row,
+            .contracts-list .contract-row {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .stats-table-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .brand h1 {
+                font-size: 2.5rem;
+            }
+
+            .sidebar {
+                padding: 24px 18px;
+            }
+
+            .page-title {
+                font-size: 2.8rem;
+            }
+
+            .search-box,
+            .status-chip {
+                min-height: 64px;
+            }
+
+            .card,
+            .page-panel {
+                border-radius: 28px;
+                padding: 20px;
+            }
+
+            .split-field,
+            .split-field.license {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="SVG/insurancify_logo.svg" alt="Insurancify logo">
+                <h1>Insurancify</h1>
+            </div>
+
+            <nav class="nav-list">
+                <button class="nav-item active" data-page="dashboard">
+                    <img src="SVG/dashboard_icon.svg" alt="">
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="new-contract">
+                    <img src="SVG/new_icon.svg" alt="">
+                    <span>Yeni müqavilə</span>
+                </button>
+                <button class="nav-item" data-page="contracts">
+                    <img src="SVG/signs_icon.svg" alt="">
+                    <span>Müqavilələrim</span>
+                </button>
+                <button class="nav-item" data-page="reports">
+                    <img src="SVG/bills_icon.svg" alt="">
+                    <span>Hesabat</span>
+                </button>
+                <button class="nav-item" data-page="data">
+                    <img src="SVG/data_icon.svg" alt="">
+                    <span>Məlumatlar</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="signature">
+                    <img src="SVG/icon_icon.svg" alt="">
+                    <small>Developed by Natiq</small>
+                </div>
+                <button id="themeToggle" class="theme-button" type="button" title="Tema dəyiş">
+                    <img id="themeIcon" src="SVG/dark_theme.svg" alt="Theme icon">
+                </button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <h2 id="pageTitle" class="page-title">Dashboard</h2>
+                <label class="search-box">
+                    <img src="SVG/search_icon.svg" alt="">
+                    <input id="searchInput" type="search" placeholder="Müqavilələr, hesabat və s.">
+                </label>
+                <div class="status-chip">
+                    <img src="SVG/insurancify_logo.svg" alt="">
+                </div>
+            </header>
+
+            <section id="dashboard" class="page active">
+                <div class="dashboard-grid">
+                    <article class="card blue stats-card">
+                        <h3 class="card-title">Ümumi göstəricilər</h3>
+                        <div class="stats-list">
+                            <div class="stats-row"><span>Aktiv müqavilələr sayı</span><strong
+                                    id="activeContractsCount">0</strong></div>
+                            <div class="stats-row"><span>Bu ay satılan sığortalar</span><strong
+                                    id="monthlySalesCount">0</strong></div>
+                            <div class="stats-row"><span>Ümumi sığorta məbləği</span><strong
+                                    id="totalPremiumValue">0₼</strong></div>
+                            <div class="stats-row"><span>Bitməyə yaxın müqavilələr</span><strong
+                                    id="expiringSoonCount">0</strong></div>
+                        </div>
+                    </article>
+
+                    <article class="card purple shortcut-card">
+                        <h3 class="card-title">Sürətli keçidlər</h3>
+                        <div class="shortcut-item">
+                            <span>Qüvvədən düşməyinə az qalan müqavilələr</span>
+                            <button type="button" data-contract-filter="expiring"><img src="SVG/external_link_icon.svg"
+                                    alt=""></button>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>Qüvvədən düşən müqavilələr</span>
+                            <button type="button" data-contract-filter="expired"><img src="SVG/external_link_icon.svg"
+                                    alt=""></button>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>Ödənişi edilmiş müqavilələr</span>
+                            <button type="button" data-contract-filter="paid"><img src="SVG/external_link_icon.svg"
+                                    alt=""></button>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>Nasaz müqavilələr</span>
+                            <button type="button" data-contract-filter="problem"><img src="SVG/external_link_icon.svg"
+                                    alt=""></button>
+                        </div>
+                    </article>
+
+                    <article class="card blue clock-card">
+                        <div id="clockDisplay" class="clock-time">00:00</div>
+                        <div id="clockDate">16 mart 2026</div>
+                        <div id="clockMeta">Bazar ertəsi, Bakı</div>
+                    </article>
+
+                    <article class="card purple ring-card">
+                        <div class="ring-count" id="problemCount">0</div>
+                        <img src="SVG/ring_icon.svg" alt="">
+                        <div>Problemli və ya natamam müqavilələr</div>
+                    </article>
+
+                    <article class="card recent-card">
+                        <h3 class="page-title"
+                            style="font-size:clamp(2.3rem,3vw,4rem);color:var(--panel-accent);text-align:center;">Son
+                            müqavilələr</h3>
+                        <div id="recentContracts" class="recent-list"></div>
+                    </article>
+
+                    <article class="card chart-card">
+                        <h3 class="page-title"
+                            style="font-size:clamp(2.3rem,3vw,4rem);color:var(--panel-accent);text-align:center;grid-column:1 / -1;">Aylar üzrə satış payı</h3>
+                        <div class="chart-visual" id="chartVisual" aria-hidden="true"></div>
+                        <div class="chart-legend" id="monthLegend"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="new-contract" class="page">
+                <div class="page-panel form-panel">
+                    <form id="contractForm">
+                        <div class="form-grid">
+                            <div class="field col-6">
+                                <label for="writtenAt">Müqavilənin yazılma tarixi</label>
+                                <div class="input-shell">
+                                    <input id="writtenAt" name="writtenAt" type="datetime-local" required>
+                                </div>
+                            </div>
+                            <div class="field col-6">
+                                <label for="paymentDate">Müqavilənin ödəniş tarixi (əgər ödənilibsə)</label>
+                                <div class="input-shell">
+                                    <input id="paymentDate" name="paymentDate" type="datetime-local">
+                                </div>
+                            </div>
+                            <div class="field col-6">
+                                <label for="previousExpireDate">Öncəki müqavilənin qüvvədən düşmə tarixi (əgər
+                                    varsa)</label>
+                                <div class="input-shell">
+                                    <input id="previousExpireDate" name="previousExpireDate" type="datetime-local">
+                                </div>
+                            </div>
+                            <div class="field col-6">
+                                <label for="premium">Sığorta haqqı (₼ ilə ifadə edilir)</label>
+                                <div class="input-shell">
+                                    <input id="premium" name="premium" type="number" min="0" step="0.01"
+                                        placeholder="80.12" required>
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label for="registrationCertificate">NV-nin qeydiyyat şəhadətnaməsi</label>
+                                <div class="input-shell green">
+                                    <input id="registrationCertificate" name="registrationCertificate" type="text"
+                                        maxlength="10" placeholder="Məsələn, XX123456" required>
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label for="pin">Şəxsin identifikasiya nömrəsi</label>
+                                <div class="input-shell brown">
+                                    <input id="pin" name="pin" type="text" maxlength="7"
+                                        placeholder="7 simvol daxil edin" required>
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label for="serialNumber">Şəxsin seriya nömrəsi</label>
+                                <div class="input-shell brown">
+                                    <input id="serialNumber" name="serialNumber" type="text" maxlength="9"
+                                        placeholder="8 rəqəm / 9 simvol daxil edin" required>
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label for="vehicleRegistrationNumber">NV-nin qeydiyyat nişanı</label>
+                                <div class="input-shell green">
+                                    <input id="vehicleRegistrationNumber" name="vehicleRegistrationNumber" type="text"
+                                        maxlength="8" placeholder="Məsələn, 01AB234" required>
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label>Şəxsin mobil nömrəsi</label>
+                                <div class="split-field">
+                                    <div class="input-shell" style="background:#056b27;">
+                                        <input id="phonePrefix" name="phonePrefix" type="text" inputmode="numeric"
+                                            maxlength="3" placeholder="012" required>
+                                    </div>
+                                    <div class="input-shell" style="background:#056b27;">
+                                        <input id="phoneNumber" name="phoneNumber" type="text" inputmode="numeric"
+                                            maxlength="7" placeholder="3456070" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label>Şəxsin sürücülük vəsiqəsi</label>
+                                <div class="split-field license">
+                                    <div class="input-shell purple">
+                                        <input id="licensePrefix" name="licensePrefix" type="text" maxlength="2"
+                                            placeholder="XX" required>
+                                    </div>
+                                    <div class="input-shell purple">
+                                        <input id="licenseNumber" name="licenseNumber" type="text" inputmode="numeric"
+                                            maxlength="6" placeholder="000000" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="field col-8">
+                                <label for="fullName">Şəxsin adı, soyadı, atasının adı</label>
+                                <div class="input-shell dark">
+                                    <input id="fullName" name="fullName" type="text"
+                                        placeholder="Məsələn, Əli Əliyev Aslan" required>
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label for="engineVolume">NV-nin mühərrik həcmi</label>
+                                <div class="input-shell">
+                                    <input id="engineVolume" name="engineVolume" type="number" min="0" step="1"
+                                        placeholder="2400">
+                                </div>
+                            </div>
+                            <div class="field col-4">
+                                <label for="status">Status</label>
+                                <div class="input-shell dark">
+                                    <select id="status" name="status">
+                                        <option value="unpaid">Ödənilməyib</option>
+                                        <option value="paid">Ödənilib</option>
+                                        <option value="problem">Nasaz</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field col-8">
+                                <label for="note">Qeyd</label>
+                                <div class="input-shell dark">
+                                    <input id="note" name="note" type="text" placeholder="Əlavə qeyd daxil et">
+                                </div>
+                            </div>
+                            <div class="field col-12">
+                                <div class="link-box">
+                                    <h3>Müqavilə ilə əlaqədar link (Avtomatik yaradılır)</h3>
+                                    <a id="generatedLink"
+                                        href="https://insure.az/admin/policies/icbari?filter%5BvehicleRegistrationNumber%5D="
+                                        target="_blank" rel="noreferrer">
+                                        https://insure.az/admin/policies/icbari?filter%5BvehicleRegistrationNumber%5D=
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="formResetButton" class="action-btn secondary" type="reset">Sıfırla</button>
+                            <button id="saveContractButton" class="action-btn success" type="submit">
+                                <img src="SVG/save_icon.svg" alt="">
+                                Müqaviləni yadda saxla
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="contracts" class="page">
+                <div class="page-panel contracts-panel">
+                    <div id="contractsList" class="contracts-list"></div>
+                </div>
+            </section>
+
+            <section id="reports" class="page">
+                <div class="report-grid">
+                    <article class="card blue report-summary">
+                        <h3 class="card-title">Bu ay satışlardan toplam gəlir</h3>
+                        <div class="money-wrap">
+                            <div>
+                                <div id="reportMonthlyCommission" class="summary-number">0₼</div>
+                            </div>
+                            <img src="SVG/money.svg" alt="">
+                        </div>
+                    </article>
+
+                    <article class="card purple growth-card">
+                        <h3 class="card-title">Öncəki aylara nisbətən gəlirin faizi</h3>
+                        <div style="font-family:var(--font-display);font-size:2.7rem;" id="growthRate">0%</div>
+                        <div class="bars" aria-hidden="true">
+                            <div class="bar" style="height:95%"></div>
+                            <div class="bar red" style="height:60%"></div>
+                            <div class="bar" style="height:74%"></div>
+                            <div class="bar" style="height:88%"></div>
+                            <div class="bar red" style="height:58%"></div>
+                            <div class="bar" style="height:74%"></div>
+                            <div class="bar" style="height:95%"></div>
+                        </div>
+                    </article>
+
+                    <article class="card calendar-card">
+                        <div class="calendar-header">
+                            <button id="calendarPrevButton" class="calendar-nav" type="button" aria-label="Əvvəlki ay">‹</button>
+                            <h3 id="calendarTitle" class="calendar-title" style="margin:0;">Mart 2026</h3>
+                            <button id="calendarNextButton" class="calendar-nav" type="button" aria-label="Sonrakı ay">›</button>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <div>Ba</div>
+                            <div>Ça</div>
+                            <div>Ç</div>
+                            <div>Ca</div>
+                            <div>C</div>
+                            <div>Ş</div>
+                            <div>B</div>
+                        </div>
+                        <div id="calendarGrid" class="calendar-grid"></div>
+                    </article>
+
+                    <article class="card report-stats">
+                        <div class="stats-table" id="reportStats"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="data" class="page">
+                <input id="jsonFileInput" class="file-input" type="file" accept=".json,application/json">
+                <div class="data-grid">
+                    <article class="card blue mini-card">
+                        <button id="exportJsonButton" type="button">
+                            <span>Məlumatları daxil et (JSON)</span>
+                            <img src="SVG/export_icon.svg" alt="">
+                        </button>
+                    </article>
+
+                    <article class="card purple mini-card">
+                        <button id="importJsonButton" type="button">
+                            <span>Məlumatları yüklə (JSON)</span>
+                            <img src="SVG/import_icon.svg" alt="">
+                        </button>
+                    </article>
+
+                    <article class="card blue mini-card">
+                        <button id="saveStorageButton" type="button">
+                            <span>Məlumatları yadda saxla</span>
+                            <small id="lastSavedInfo">Son yadda saxlanma: yoxdur</small>
+                            <img src="SVG/save_icon.svg" alt="">
+                        </button>
+                    </article>
+
+                    <article class="card purple mini-card">
+                        <button id="resetSystemButton" type="button">
+                            <span>Tətbiqi sıfırla</span>
+                            <small>(məlumatlar silinəcək)</small>
+                            <img src="SVG/reset_icon.svg" alt="">
+                        </button>
+                    </article>
+
+                    <article class="card json-preview">
+                        <h3 class="page-title" style="font-size:clamp(2rem,3vw,3.4rem);text-align:center;">JSON Ön Baxış
+                        </h3>
+                        <pre id="jsonPreview">[]</pre>
+                    </article>
+
+                    <article class="card logs-panel">
+                        <h3 class="page-title" style="font-size:clamp(2rem,3vw,3.4rem);text-align:center;">Sistem
+                            Logları</h3>
+                        <div id="logsList" class="logs-list"></div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="viewModal" class="modal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 class="page-title" style="font-size:clamp(2rem,3vw,3rem);">Müqavilə baxışı</h3>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button id="modalEditButton" class="action-btn" type="button">Redaktə et</button>
+                    <button id="closeModalButton" class="action-btn secondary" type="button">Bağla</button>
+                </div>
+            </div>
+            <div id="viewModalFields" class="modal-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "insurancify-app-state-v2";
+        const AZ_MONTHS = [
+            "Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun",
+            "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"
+        ];
+        const AZ_WEEKDAYS = ["Bazar", "Bazar ertəsi", "Çərşənbə axşamı", "Çərşənbə", "Cümə axşamı", "Cümə", "Şənbə"];
+
+        const sampleContracts = [];
+
+        const state = {
+            contracts: [],
+            logs: [],
+            editingId: null,
+            theme: "light",
+            lastSavedAt: null,
+            currentPage: "dashboard",
+            contractFilter: "all",
+            suppressResetHandler: false,
+            viewingId: null,
+            calendarViewDate: new Date()
+        };
+
+        const elements = {
+            navItems: document.querySelectorAll(".nav-item"),
+            pages: document.querySelectorAll(".page"),
+            pageTitle: document.getElementById("pageTitle"),
+            searchInput: document.getElementById("searchInput"),
+            contractForm: document.getElementById("contractForm"),
+            generatedLink: document.getElementById("generatedLink"),
+            vehicleRegistrationNumber: document.getElementById("vehicleRegistrationNumber"),
+            themeToggle: document.getElementById("themeToggle"),
+            themeIcon: document.getElementById("themeIcon"),
+            recentContracts: document.getElementById("recentContracts"),
+            contractsList: document.getElementById("contractsList"),
+            monthLegend: document.getElementById("monthLegend"),
+            chartVisual: document.getElementById("chartVisual"),
+            reportStats: document.getElementById("reportStats"),
+            calendarTitle: document.getElementById("calendarTitle"),
+            calendarGrid: document.getElementById("calendarGrid"),
+            calendarPrevButton: document.getElementById("calendarPrevButton"),
+            calendarNextButton: document.getElementById("calendarNextButton"),
+            jsonPreview: document.getElementById("jsonPreview"),
+            logsList: document.getElementById("logsList"),
+            jsonFileInput: document.getElementById("jsonFileInput"),
+            lastSavedInfo: document.getElementById("lastSavedInfo"),
+            toast: document.getElementById("toast"),
+            activeContractsCount: document.getElementById("activeContractsCount"),
+            monthlySalesCount: document.getElementById("monthlySalesCount"),
+            totalPremiumValue: document.getElementById("totalPremiumValue"),
+            expiringSoonCount: document.getElementById("expiringSoonCount"),
+            problemCount: document.getElementById("problemCount"),
+            reportMonthlyCommission: document.getElementById("reportMonthlyCommission"),
+            growthRate: document.getElementById("growthRate"),
+            clockDisplay: document.getElementById("clockDisplay"),
+            clockDate: document.getElementById("clockDate"),
+            clockMeta: document.getElementById("clockMeta"),
+            formResetButton: document.getElementById("formResetButton"),
+            viewModal: document.getElementById("viewModal"),
+            viewModalFields: document.getElementById("viewModalFields"),
+            closeModalButton: document.getElementById("closeModalButton"),
+            modalEditButton: document.getElementById("modalEditButton")
+        };
+
+        function withDerivedFields(contract) {
+            const normalizedNumber = (contract.vehicleRegistrationNumber || "").toUpperCase().replace(/\s+/g, "");
+            const normalizedStatus = normalizeStatus(contract.status);
+            return {
+                ...contract,
+                vehicleRegistrationNumber: normalizedNumber,
+                phonePrefix: digitsOnly(contract.phonePrefix || "").slice(0, 3),
+                phoneNumber: digitsOnly(contract.phoneNumber || "").slice(0, 7),
+                licensePrefix: (contract.licensePrefix || "").toUpperCase().slice(0, 2),
+                licenseNumber: digitsOnly(contract.licenseNumber || "").slice(0, 6),
+                pin: (contract.pin || "").toUpperCase().slice(0, 7),
+                serialNumber: (contract.serialNumber || "").toUpperCase().slice(0, 9),
+                registrationCertificate: (contract.registrationCertificate || "").toUpperCase(),
+                status: normalizedStatus,
+                policyLink: buildPolicyLink(normalizedNumber)
+            };
+        }
+
+        function buildPolicyLink(registrationNumber) {
+            return `https://insure.az/admin/policies/icbari?filter%5BvehicleRegistrationNumber%5D=${String(registrationNumber || "").toUpperCase().replace(/\s+/g, "")}`;
+        }
+
+        function normalizeStatus(status) {
+            if (status === "paid") return "paid";
+            if (status === "problem") return "problem";
+            return "unpaid";
+        }
+
+        function digitsOnly(value) {
+            return String(value || "").replace(/\D/g, "");
+        }
+
+        function toDate(dateValue) {
+            if (!dateValue) return null;
+            const date = new Date(dateValue);
+            return Number.isNaN(date.getTime()) ? null : date;
+        }
+
+        function toLocalDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        function getHoursSinceWrittenAt(contract, referenceDate = new Date()) {
+            const writtenAt = toDate(contract.writtenAt);
+            if (!writtenAt) return -1;
+            return (referenceDate.getTime() - writtenAt.getTime()) / 36e5;
+        }
+
+        function getSaleDate(contract) {
+            return toDate(contract.paymentDate) || toDate(contract.writtenAt);
+        }
+
+        function isExpiringSoon(contract, referenceDate = new Date()) {
+            if (contract.status !== "unpaid") return false;
+            const hours = getHoursSinceWrittenAt(contract, referenceDate);
+            return hours >= 46 && hours < 48;
+        }
+
+        function isExpiredContract(contract, referenceDate = new Date()) {
+            if (contract.status !== "unpaid") return false;
+            return getHoursSinceWrittenAt(contract, referenceDate) >= 48;
+        }
+
+        function formatCurrency(value) {
+            return `${Number(value || 0).toFixed(2)}₼`;
+        }
+
+        function formatStatusLabel(status) {
+            switch (status) {
+                case "paid":
+                    return "Ödənilib";
+                case "problem":
+                    return "Nasaz";
+                default:
+                    return "Ödənilməyib";
+            }
+        }
+
+        function getCopyableFields(contract) {
+            return [
+                ["NV-nin qeydiyyat şəhadətnaməsi", contract.registrationCertificate],
+                ["Şəxsin identifikasiya nömrəsi", contract.pin],
+                ["Şəxsin seriya nömrəsi", contract.serialNumber],
+                ["NV-nin qeydiyyat nişanı", contract.vehicleRegistrationNumber],
+                ["Mobil nömrə kodu", contract.phonePrefix],
+                ["Mobil nömrə", contract.phoneNumber],
+                ["Sürücülük vəsiqəsi prefiksi", contract.licensePrefix],
+                ["Sürücülük vəsiqəsi nömrəsi", contract.licenseNumber],
+                ["Ad, soyad, ata adı", contract.fullName],
+                ["NV-nin mühərrik həcmi", contract.engineVolume || "—"],
+                ["Qeyd", contract.note || "—"]
+            ];
+        }
+
+        function formatDate(dateValue, withTime = true) {
+            if (!dateValue) return "------";
+            const date = new Date(dateValue);
+            if (Number.isNaN(date.getTime())) return "------";
+            const day = String(date.getDate()).padStart(2, "0");
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const year = date.getFullYear();
+            if (!withTime) return `${day}.${month}.${year}`;
+            const hours = String(date.getHours()).padStart(2, "0");
+            const minutes = String(date.getMinutes()).padStart(2, "0");
+            return `${day}.${month}.${year} ${hours}:${minutes}`;
+        }
+
+        function formatDateInput(dateValue) {
+            if (!dateValue) return "";
+            const date = new Date(dateValue);
+            if (Number.isNaN(date.getTime())) return "";
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            const hours = String(date.getHours()).padStart(2, "0");
+            const minutes = String(date.getMinutes()).padStart(2, "0");
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        function logAction(message) {
+            state.logs.unshift({
+                id: crypto.randomUUID(),
+                message,
+                timestamp: new Date().toISOString()
+            });
+            state.logs = state.logs.slice(0, 30);
+        }
+
+        function showToast(message) {
+            elements.toast.textContent = message;
+            elements.toast.classList.add("show");
+            clearTimeout(showToast.timeoutId);
+            showToast.timeoutId = setTimeout(() => elements.toast.classList.remove("show"), 2600);
+        }
+
+        function setPage(pageId) {
+            state.currentPage = pageId;
+            elements.navItems.forEach((item) => item.classList.toggle("active", item.dataset.page === pageId));
+            elements.pages.forEach((page) => page.classList.toggle("active", page.id === pageId));
+
+            const titleMap = {
+                dashboard: "Dashboard",
+                "new-contract": "Yeni müqavilə",
+                contracts: "Müqavilələrim",
+                reports: "Hesabat",
+                data: "Məlumatlar"
+            };
+            elements.pageTitle.textContent = titleMap[pageId] || "Insurancify";
+        }
+
+        function getFormData() {
+            const formData = new FormData(elements.contractForm);
+            const base = Object.fromEntries(formData.entries());
+
+            return withDerivedFields({
+                id: state.editingId || crypto.randomUUID(),
+                writtenAt: base.writtenAt,
+                paymentDate: base.paymentDate,
+                previousExpireDate: base.previousExpireDate,
+                registrationCertificate: base.registrationCertificate,
+                vehicleRegistrationNumber: base.vehicleRegistrationNumber,
+                pin: base.pin,
+                serialNumber: base.serialNumber,
+                phonePrefix: base.phonePrefix,
+                phoneNumber: base.phoneNumber,
+                licensePrefix: base.licensePrefix,
+                licenseNumber: base.licenseNumber,
+                fullName: base.fullName,
+                premium: Number(base.premium),
+                engineVolume: Number(base.engineVolume || 0),
+                status: base.status,
+                note: base.note,
+                createdAt: state.editingId ? findContractById(state.editingId)?.createdAt || new Date().toISOString() : new Date().toISOString()
+            });
+        }
+
+        function validateContract(contract) {
+            if (contract.phonePrefix.length < 2 || contract.phonePrefix.length > 3) {
+                return "Mobil nömrənin provayder kodu 2 və ya 3 rəqəm olmalıdır.";
+            }
+            if (contract.phoneNumber.length !== 7) {
+                return "Mobil nömrənin əsas hissəsi 7 rəqəm olmalıdır.";
+            }
+            if (contract.licensePrefix.length < 1 || contract.licensePrefix.length > 2) {
+                return "Sürücülük vəsiqəsinin ilk hissəsi maksimum 2 simvol olmalıdır.";
+            }
+            if (contract.licenseNumber.length < 1 || contract.licenseNumber.length > 6) {
+                return "Sürücülük vəsiqəsinin ikinci hissəsi maksimum 6 rəqəm olmalıdır.";
+            }
+            if (contract.pin.length !== 7) {
+                return "Şəxsin identifikasiya nömrəsi 7 simvol olmalıdır.";
+            }
+            return "";
+        }
+
+        function saveToLocalStorage(shouldLog = true) {
+            state.lastSavedAt = new Date().toISOString();
+            const payload = {
+                contracts: state.contracts,
+                logs: state.logs,
+                lastSavedAt: state.lastSavedAt,
+                theme: state.theme
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            elements.lastSavedInfo.textContent = `Son yadda saxlanma: ${formatDate(state.lastSavedAt)}`;
+            if (shouldLog) {
+                logAction("Məlumatlar yaddaşa saxlanıldı");
+            }
+        }
+
+        function loadInitialState() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.contracts = Array.isArray(parsed.contracts) ? parsed.contracts.map(withDerivedFields) : sampleContracts;
+                    state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+                    state.lastSavedAt = parsed.lastSavedAt || null;
+                    state.theme = parsed.theme === "dark" ? "dark" : "light";
+                    return;
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+
+            state.contracts = sampleContracts;
+            state.logs = [];
+        }
+
+        function findContractById(id) {
+            return state.contracts.find((contract) => contract.id === id);
+        }
+
+        function fillForm(contract) {
+            state.editingId = contract ? contract.id : null;
+            state.suppressResetHandler = true;
+            elements.contractForm.reset();
+            state.suppressResetHandler = false;
+
+            if (!contract) {
+                elements.generatedLink.textContent = buildPolicyLink("");
+                elements.generatedLink.href = buildPolicyLink("");
+                document.getElementById("status").value = "unpaid";
+                document.getElementById("writtenAt").value = formatDateInput(new Date().toISOString());
+                return;
+            }
+
+            for (const [key, value] of Object.entries(contract)) {
+                const field = document.getElementById(key);
+                if (!field) continue;
+                if (field.type === "datetime-local") {
+                    field.value = formatDateInput(value);
+                } else {
+                    field.value = value ?? "";
+                }
+            }
+
+            elements.generatedLink.textContent = contract.policyLink;
+            elements.generatedLink.href = contract.policyLink;
+        }
+
+        function resetFormState() {
+            state.editingId = null;
+            elements.generatedLink.textContent = buildPolicyLink("");
+            elements.generatedLink.href = buildPolicyLink("");
+            document.getElementById("status").value = "unpaid";
+            document.getElementById("writtenAt").value = formatDateInput(new Date().toISOString());
+        }
+
+        function renderRecentContracts(contracts) {
+            const recent = [...contracts]
+                .sort((a, b) => new Date(b.writtenAt) - new Date(a.writtenAt))
+                .slice(0, 4);
+
+            if (!recent.length) {
+                elements.recentContracts.innerHTML = `<div class="empty-state">Hələ heç bir müqavilə əlavə edilməyib.</div>`;
+                return;
+            }
+
+            elements.recentContracts.innerHTML = recent.map((contract) => `
+                <article class="recent-row" data-view-id="${contract.id}">
+                    <div class="dot-lines">
+                        <div class="dot-line"><span class="dot"></span><span>${formatDate(contract.writtenAt)}</span></div>
+                        <div class="dot-line"><span class="dot blue"></span><span>${formatDate(contract.paymentDate)}</span></div>
+                    </div>
+                    <div class="person-cell">
+                        <div class="person-name">${contract.fullName}</div>
+                        <button class="detail-button" type="button" data-edit-id="${contract.id}">Ətraflı</button>
+                    </div>
+                    <div class="note-chip ${contract.note ? "" : "empty"}">${contract.note || "Qeyd yoxdur"}</div>
+                    <strong>${contract.vehicleRegistrationNumber}</strong>
+                    <strong>${formatCurrency(contract.premium)}</strong>
+                    <button class="icon-button" type="button" data-open-link="${contract.id}" title="Linki aç">
+                        <img src="SVG/external_link_icon.svg" alt="">
+                    </button>
+                </article>
+            `).join("");
+        }
+
+        function renderContractsList(contracts) {
+            if (!contracts.length) {
+                elements.contractsList.innerHTML = `<div class="empty-state" style="color:#fff;border-color:rgba(255,255,255,0.18);">Axtarışa uyğun müqavilə tapılmadı.</div>`;
+                return;
+            }
+
+            elements.contractsList.innerHTML = contracts.map((contract) => `
+                <article class="contract-row" data-view-id="${contract.id}">
+                    <div class="dot-lines">
+                        <div class="dot-line"><span class="dot"></span><span>${formatDate(contract.writtenAt)}</span></div>
+                        <div class="dot-line"><span class="dot blue"></span><span>${formatDate(contract.paymentDate)}</span></div>
+                    </div>
+                    <div class="person-cell">
+                        <div class="person-name">${contract.fullName}</div>
+                        <button class="detail-button" type="button" data-edit-id="${contract.id}">Ətraflı</button>
+                    </div>
+                    <div class="note-chip ${contract.note ? "" : "empty"}">${contract.note || "Qeyd yoxdur"}</div>
+                    <strong>${contract.vehicleRegistrationNumber}</strong>
+                    <strong>${formatCurrency(contract.premium)}</strong>
+                    <button class="icon-button" type="button" data-open-link="${contract.id}" title="Linki aç">
+                        <img src="SVG/external_link_icon.svg" alt="">
+                    </button>
+                </article>
+            `).join("");
+        }
+
+        function renderLegend(summary) {
+            const legendData = Object.entries(summary)
+                .filter(([, total]) => total > 0)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+
+            const colors = ["#4c92d2", "#53d0bd", "#e5ea82", "#08233f", "#d4b6ea"];
+            if (!legendData.length) {
+                elements.monthLegend.innerHTML = `<div class="empty-state">Hələ aylıq satış bölgüsü formalaşmayıb.</div>`;
+                elements.chartVisual.style.background = "conic-gradient(#4c92d2 0 100%)";
+                return;
+            }
+
+            const totalAmount = legendData.reduce((sum, [, total]) => sum + total, 0);
+            let currentPercent = 0;
+            const gradientParts = legendData.map(([_, total], index) => {
+                const nextPercent = currentPercent + (total / totalAmount) * 100;
+                const part = `${colors[index]} ${currentPercent}% ${nextPercent}%`;
+                currentPercent = nextPercent;
+                return part;
+            });
+            elements.chartVisual.style.background = `conic-gradient(${gradientParts.join(", ")})`;
+
+            elements.monthLegend.innerHTML = legendData.map(([month, total], index) => `
+                <div class="legend-item">
+                    <span class="legend-swatch" style="background:${colors[index]};"></span>
+                    <div>${month}<small>${formatCurrency(total)}</small></div>
+                </div>
+            `).join("");
+        }
+
+        function renderReportStats(metrics) {
+            const items = [
+                ["Cari ay üzrə toplam satış", formatCurrency(metrics.currentMonthSales)],
+                ["Cari ay üzrə ən böyük satış", metrics.biggestMonthSale ? `${metrics.biggestMonthSale.vehicleRegistrationNumber} - ${formatCurrency(metrics.biggestMonthSale.premium)}` : "Yoxdur"],
+                ["Cari ay üzrə satışlardan toplam gəlir (2.2%)", formatCurrency(metrics.currentMonthCommission)],
+                ["Cari il üzrə toplam satış", formatCurrency(metrics.yearSales)],
+                ["Cari il üzrə ən böyük satış", metrics.biggestYearSale ? `${metrics.biggestYearSale.vehicleRegistrationNumber} - ${formatCurrency(metrics.biggestYearSale.premium)}` : "Yoxdur"],
+                ["Cari il üzrə satışlardan toplam gəlir (2.2%)", formatCurrency(metrics.yearCommission)]
+            ];
+
+            elements.reportStats.innerHTML = items.map(([label, value]) => `
+                <div class="stats-table-row">
+                    <strong class="${label.includes("gəlir") || label.includes("toplam") ? "stats-label-total" : "stats-label-accent"}">${label}</strong>
+                    <strong>${value}</strong>
+                </div>
+            `).join("");
+        }
+
+        function renderJsonPreview() {
+            elements.jsonPreview.textContent = JSON.stringify(state.contracts.slice(0, 3), null, 2);
+        }
+
+        function renderLogs() {
+            if (!state.logs.length) {
+                elements.logsList.innerHTML = `<div class="empty-state">Sistem logları hələ yoxdur.</div>`;
+                return;
+            }
+
+            elements.logsList.innerHTML = state.logs.map((entry) => `
+                <div class="log-item">
+                    <span class="log-time">${formatDate(entry.timestamp)}</span>
+                    <span>${entry.message}</span>
+                </div>
+            `).join("");
+        }
+
+        function openViewModal(contract) {
+            if (!contract) return;
+            state.viewingId = contract.id;
+            elements.viewModalFields.innerHTML = getCopyableFields(contract).map(([label, value]) => `
+                <button class="copy-field" type="button" data-copy-value="${String(value ?? "")}">
+                    <strong>${label}</strong>
+                    <span>${value ?? "—"}</span>
+                </button>
+            `).join("");
+            elements.viewModal.classList.add("show");
+        }
+
+        function closeViewModal() {
+            state.viewingId = null;
+            elements.viewModal.classList.remove("show");
+        }
+
+        function renderCalendar() {
+            const today = new Date();
+            const viewDate = state.calendarViewDate || new Date();
+            const year = viewDate.getFullYear();
+            const month = viewDate.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const startDay = (firstDay.getDay() + 6) % 7;
+            const startDate = new Date(year, month, 1 - startDay);
+            const calendarDays = [];
+            const todayKey = toLocalDateKey(today);
+
+            for (let index = 0; index < 42; index += 1) {
+                const date = new Date(startDate);
+                date.setDate(startDate.getDate() + index);
+                const localDayKey = toLocalDateKey(date);
+                const contractsForDay = state.contracts.filter((contract) => {
+                    if (contract.status !== "paid") return false;
+                    const saleDate = getSaleDate(contract);
+                    return saleDate && toLocalDateKey(saleDate) === localDayKey;
+                });
+                calendarDays.push({
+                    date,
+                    inMonth: date.getMonth() === month,
+                    isToday: localDayKey === todayKey,
+                    count: contractsForDay.length
+                });
+            }
+
+            elements.calendarTitle.textContent = `${AZ_MONTHS[month]} ${year}`;
+            elements.calendarGrid.innerHTML = calendarDays.map((day) => `
+                <div class="day ${day.inMonth ? "" : "outside"} ${day.isToday ? "today" : ""}">
+                    ${day.count ? `<small>${day.count}</small>` : ""}
+                    ${day.date.getDate()}
+                </div>
+            `).join("");
+        }
+
+        function getMetrics(contracts) {
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+
+            const paidContracts = contracts.filter((contract) => contract.status === "paid" && getSaleDate(contract));
+
+            const currentMonthContracts = paidContracts.filter((contract) => {
+                const date = getSaleDate(contract);
+                return date.getMonth() === currentMonth && date.getFullYear() === currentYear;
+            });
+
+            const currentYearContracts = paidContracts.filter((contract) => {
+                const date = getSaleDate(contract);
+                return date.getFullYear() === currentYear;
+            });
+
+            const summaryByMonth = currentYearContracts.reduce((accumulator, contract) => {
+                const monthName = AZ_MONTHS[getSaleDate(contract).getMonth()];
+                accumulator[monthName] = (accumulator[monthName] || 0) + Number(contract.premium || 0);
+                return accumulator;
+            }, {});
+
+            const previousMonthIndex = currentMonth === 0 ? 11 : currentMonth - 1;
+            const previousMonthYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+            const previousMonthSales = paidContracts
+                .filter((contract) => {
+                    const date = getSaleDate(contract);
+                    return date.getMonth() === previousMonthIndex && date.getFullYear() === previousMonthYear;
+                })
+                .reduce((sum, contract) => sum + Number(contract.premium || 0), 0);
+
+            const currentMonthSales = currentMonthContracts.reduce((sum, contract) => sum + Number(contract.premium || 0), 0);
+            const yearSales = currentYearContracts.reduce((sum, contract) => sum + Number(contract.premium || 0), 0);
+            const expiringSoonContracts = contracts.filter((contract) => isExpiringSoon(contract, now));
+            const expiredContracts = contracts.filter((contract) => isExpiredContract(contract, now));
+            const problemContracts = contracts.filter((contract) => contract.status === "problem");
+
+            return {
+                activeCount: contracts.filter((contract) => contract.status !== "problem").length,
+                monthlySalesCount: currentMonthContracts.length,
+                totalPremium: paidContracts.reduce((sum, contract) => sum + Number(contract.premium || 0), 0),
+                expiringSoonCount: expiringSoonContracts.length,
+                expiredCount: expiredContracts.length,
+                paidCount: paidContracts.length,
+                problemCount: problemContracts.length,
+                currentMonthSales,
+                currentMonthCommission: currentMonthSales * 0.022,
+                yearSales,
+                yearCommission: yearSales * 0.022,
+                biggestMonthSale: [...currentMonthContracts].sort((a, b) => b.premium - a.premium)[0],
+                biggestYearSale: [...currentYearContracts].sort((a, b) => b.premium - a.premium)[0],
+                growthRate: previousMonthSales ? ((currentMonthSales - previousMonthSales) / previousMonthSales) * 100 : currentMonthSales ? 100 : 0,
+                summaryByMonth,
+                expiringSoonContracts,
+                expiredContracts,
+                paidContracts,
+                problemContracts
+            };
+        }
+
+        function renderMetrics(filteredContracts) {
+            const metrics = getMetrics(state.contracts);
+            elements.activeContractsCount.textContent = metrics.activeCount;
+            elements.monthlySalesCount.textContent = metrics.monthlySalesCount;
+            elements.totalPremiumValue.textContent = formatCurrency(metrics.totalPremium);
+            elements.expiringSoonCount.textContent = metrics.expiringSoonCount;
+            elements.problemCount.textContent = metrics.problemCount;
+            elements.reportMonthlyCommission.textContent = formatCurrency(metrics.currentMonthCommission);
+            elements.growthRate.textContent = `${metrics.growthRate.toFixed(1)}% Artım`;
+
+            renderRecentContracts(filteredContracts);
+            renderContractsList(filteredContracts);
+            renderLegend(metrics.summaryByMonth);
+            renderReportStats(metrics);
+            renderJsonPreview();
+            renderLogs();
+            renderCalendar();
+
+            elements.lastSavedInfo.textContent = state.lastSavedAt
+                ? `Son yadda saxlanma: ${formatDate(state.lastSavedAt)}`
+                : "Son yadda saxlanma: yoxdur";
+        }
+
+        function filterContractsByShortcut(contracts) {
+            const now = new Date();
+            switch (state.contractFilter) {
+                case "expiring":
+                    return contracts.filter((contract) => isExpiringSoon(contract, now));
+                case "expired":
+                    return contracts.filter((contract) => isExpiredContract(contract, now));
+                case "paid":
+                    return contracts.filter((contract) => contract.status === "paid");
+                case "problem":
+                    return contracts.filter((contract) => contract.status === "problem");
+                default:
+                    return contracts;
+            }
+        }
+
+        function applySearch() {
+            const query = elements.searchInput.value.trim().toLowerCase();
+            const shortcutFilteredContracts = filterContractsByShortcut(state.contracts);
+            const filteredContracts = !query
+                ? shortcutFilteredContracts
+                : shortcutFilteredContracts.filter((contract) => {
+                    const searchable = [
+                        contract.fullName,
+                        contract.vehicleRegistrationNumber,
+                        contract.registrationCertificate,
+                        contract.serialNumber,
+                        contract.pin,
+                        contract.note,
+                        contract.status
+                    ].join(" ").toLowerCase();
+                    return searchable.includes(query);
+                });
+
+            renderMetrics(filteredContracts);
+        }
+
+        function updateGeneratedLink() {
+            const number = elements.vehicleRegistrationNumber.value.toUpperCase().replace(/\s+/g, "");
+            const link = buildPolicyLink(number);
+            elements.generatedLink.textContent = link;
+            elements.generatedLink.href = link;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const contract = getFormData();
+            const validationMessage = validateContract(contract);
+
+            if (validationMessage) {
+                showToast(validationMessage);
+                return;
+            }
+
+            if (state.editingId) {
+                state.contracts = state.contracts.map((item) => item.id === state.editingId ? contract : item);
+                logAction(`${contract.vehicleRegistrationNumber} müqaviləsi yeniləndi`);
+                showToast("Müqavilə yeniləndi.");
+            } else {
+                state.contracts.unshift(contract);
+                logAction(`${contract.vehicleRegistrationNumber} müqaviləsi əlavə edildi`);
+                showToast("Yeni müqavilə əlavə olundu.");
+            }
+
+            state.editingId = null;
+            saveToLocalStorage();
+            fillForm(null);
+            applySearch();
+            renderLogs();
+            setPage("contracts");
+        }
+
+        function handleListClick(event) {
+            const linkButton = event.target.closest("[data-open-link]");
+            if (linkButton) {
+                const linkContract = findContractById(linkButton.dataset.openLink);
+                if (linkContract?.policyLink) {
+                    window.open(linkContract.policyLink, "_blank", "noopener,noreferrer");
+                }
+                return;
+            }
+
+            const viewTarget = event.target.closest("[data-edit-id], [data-view-id]");
+            if (!viewTarget) return;
+
+            const contractId = viewTarget.dataset.editId || viewTarget.dataset.viewId;
+            const contract = findContractById(contractId);
+            if (!contract) return;
+
+            openViewModal(contract);
+        }
+
+        function exportJson() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                contracts: state.contracts,
+                logs: state.logs,
+                theme: state.theme
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement("a");
+            anchor.href = url;
+            anchor.download = `insurancify-${new Date().toISOString().slice(0, 10)}.json`;
+            anchor.click();
+            URL.revokeObjectURL(url);
+            logAction("JSON faylı export edildi");
+            renderLogs();
+            showToast("JSON faylı endirildi.");
+        }
+
+        function importJson(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    const incomingContracts = Array.isArray(parsed) ? parsed : parsed.contracts;
+                    if (!Array.isArray(incomingContracts)) {
+                        throw new Error("Yanlış JSON formatı");
+                    }
+
+                    state.contracts = incomingContracts.map(withDerivedFields);
+                    state.logs = Array.isArray(parsed.logs) ? parsed.logs : state.logs;
+                    logAction("JSON faylı yükləndi");
+                    saveToLocalStorage(false);
+                    fillForm(null);
+                    applySearch();
+                    renderLogs();
+                    showToast("JSON uğurla yükləndi.");
+                } catch (error) {
+                    console.error(error);
+                    showToast("JSON faylı oxuna bilmədi.");
+                }
+            };
+            reader.readAsText(file, "utf-8");
+        }
+
+        function resetSystem() {
+            if (!window.confirm("Bütün müqavilələr silinsin?")) return;
+            state.contracts = [];
+            state.logs = [];
+            state.editingId = null;
+            state.lastSavedAt = null;
+            localStorage.removeItem(STORAGE_KEY);
+            fillForm(null);
+            logAction("Sistem sıfırlandı");
+            saveToLocalStorage(false);
+            applySearch();
+            renderLogs();
+            showToast("Tətbiq sıfırlandı.");
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, "0");
+            const minutes = String(now.getMinutes()).padStart(2, "0");
+            elements.clockDisplay.textContent = `${hours}:${minutes}`;
+            elements.clockDate.textContent = `${now.getDate()} ${AZ_MONTHS[now.getMonth()].toLowerCase()} ${now.getFullYear()}`;
+            elements.clockMeta.textContent = `${AZ_WEEKDAYS[now.getDay()]}, Bakı`;
+        }
+
+        function applyTheme(theme) {
+            state.theme = theme;
+            document.body.classList.toggle("dark", theme === "dark");
+            elements.themeIcon.src = theme === "dark" ? "SVG/light_theme.svg" : "SVG/dark_theme.svg";
+            elements.themeIcon.alt = theme === "dark" ? "Light theme" : "Dark theme";
+        }
+
+        function bindEvents() {
+            elements.navItems.forEach((item) => {
+                item.addEventListener("click", () => {
+                    if (item.dataset.page === "contracts") {
+                        state.contractFilter = "all";
+                        applySearch();
+                    }
+                    setPage(item.dataset.page);
+                });
+            });
+
+            document.querySelectorAll("[data-page-link]").forEach((button) => {
+                button.addEventListener("click", () => setPage(button.dataset.pageLink));
+            });
+
+            document.querySelectorAll("[data-contract-filter]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    state.contractFilter = button.dataset.contractFilter;
+                    setPage("contracts");
+                    applySearch();
+                });
+            });
+
+            elements.searchInput.addEventListener("input", applySearch);
+            elements.vehicleRegistrationNumber.addEventListener("input", updateGeneratedLink);
+            elements.contractForm.addEventListener("submit", handleFormSubmit);
+            elements.contractForm.addEventListener("reset", () => {
+                if (state.suppressResetHandler) return;
+                window.setTimeout(() => {
+                    resetFormState();
+                }, 0);
+            });
+            elements.contractsList.addEventListener("click", handleListClick);
+            elements.recentContracts.addEventListener("click", handleListClick);
+            elements.viewModalFields.addEventListener("click", async (event) => {
+                const copyButton = event.target.closest("[data-copy-value]");
+                if (!copyButton) return;
+                try {
+                    await navigator.clipboard.writeText(copyButton.dataset.copyValue || "");
+                    showToast("Mətn kopyalandı.");
+                } catch (error) {
+                    console.error(error);
+                    showToast("Kopyalama alınmadı.");
+                }
+            });
+            elements.closeModalButton.addEventListener("click", closeViewModal);
+            elements.viewModal.addEventListener("click", (event) => {
+                if (event.target === elements.viewModal) {
+                    closeViewModal();
+                }
+            });
+            elements.modalEditButton.addEventListener("click", () => {
+                const contract = findContractById(state.viewingId);
+                if (!contract) return;
+                closeViewModal();
+                fillForm(contract);
+                setPage("new-contract");
+                showToast(`${contract.vehicleRegistrationNumber} redaktə üçün açıldı.`);
+            });
+            elements.calendarPrevButton.addEventListener("click", () => {
+                state.calendarViewDate = new Date(state.calendarViewDate.getFullYear(), state.calendarViewDate.getMonth() - 1, 1);
+                renderCalendar();
+            });
+            elements.calendarNextButton.addEventListener("click", () => {
+                state.calendarViewDate = new Date(state.calendarViewDate.getFullYear(), state.calendarViewDate.getMonth() + 1, 1);
+                renderCalendar();
+            });
+
+            document.getElementById("exportJsonButton").addEventListener("click", exportJson);
+            document.getElementById("importJsonButton").addEventListener("click", () => elements.jsonFileInput.click());
+            elements.jsonFileInput.addEventListener("change", (event) => importJson(event.target.files[0]));
+            document.getElementById("saveStorageButton").addEventListener("click", () => {
+                saveToLocalStorage();
+                renderLogs();
+                showToast("Məlumatlar brauzer yaddaşına yazıldı.");
+            });
+            document.getElementById("resetSystemButton").addEventListener("click", resetSystem);
+            elements.themeToggle.addEventListener("click", () => {
+                applyTheme(state.theme === "dark" ? "light" : "dark");
+                saveToLocalStorage(false);
+                applySearch();
+            });
+
+            ["phonePrefix", "phoneNumber", "licenseNumber"].forEach((id) => {
+                document.getElementById(id).addEventListener("input", (event) => {
+                    event.target.value = digitsOnly(event.target.value);
+                });
+            });
+
+            ["vehicleRegistrationNumber"].forEach((id) => {
+                document.getElementById(id).addEventListener("input", (event) => {
+                    event.target.value = event.target.value.toUpperCase();
+                    updateGeneratedLink();
+                });
+            });
+        }
+
+        loadInitialState();
+        bindEvents();
+        applyTheme(state.theme);
+        fillForm(null);
+        updateGeneratedLink();
+        applySearch();
+        updateClock();
+        setInterval(updateClock, 30000);
+        setInterval(() => {
+            saveToLocalStorage(false);
+            elements.lastSavedInfo.textContent = `Son yadda saxlanma: ${formatDate(state.lastSavedAt)} (auto)`;
+        }, 60000);
+    </script>
+</body>
+
+</html>
